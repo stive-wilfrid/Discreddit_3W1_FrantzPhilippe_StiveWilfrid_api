@@ -1,4 +1,4 @@
-import {PartialType} from "@nestjs/mapped-types";
+import {PartialType} from "@nestjs/swagger";
 import {CreateServeurDto} from "./create-serveurs.dto.js";
 
 
