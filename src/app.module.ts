@@ -4,6 +4,8 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ServeursModule } from './serveurs/serveurs.module.js';
 import { CanauxModule } from './canaux/canaux.module.js';
+import {AcceptLanguageResolver, HeaderResolver, I18nModule, QueryResolver} from "nestjs-i18n";
+import path from "node:path";
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -19,6 +21,18 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     ServeursModule,
     CanauxModule,
+    I18nModule.forRoot({
+      fallbackLanguage: 'fr',
+      loaderOptions: {
+        path: path.join(__dirname, '/i18n/'),
+        watch: true,
+      },
+      resolvers: [
+        { use: QueryResolver, options: ['lang'] },
+        AcceptLanguageResolver,
+        new HeaderResolver(['x-lang']),
+      ],
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import {IsNotEmpty, IsOptional, IsString, MinLength} from "class-validator";
+import {i18nValidationMessage} from "nestjs-i18n";
 
 
 export class CreateServeurDto {
@@ -8,7 +9,7 @@ export class CreateServeurDto {
     example: '',
   })
   @IsString()
-  @IsNotEmpty()
+  @IsNotEmpty({ message: i18nValidationMessage('validation.NOT_EMPTY') })
   @MinLength(3)
     nom: string;
 
@@ -17,7 +18,7 @@ export class CreateServeurDto {
     example: '',
   })
   @IsString()
-  @IsNotEmpty()
+  @IsNotEmpty({ message: i18nValidationMessage('validation.NOT_EMPTY') })
   description: string;
 
   @ApiProperty({
