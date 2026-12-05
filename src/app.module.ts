@@ -3,6 +3,7 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ServeursModule } from './serveurs/serveurs.module.js';
+import { CanauxModule } from './canaux/canaux.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -17,6 +18,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'discreddit_3-w1_frantz-philippe_stive-wilfrid_api',
     }),
     ServeursModule,
+    CanauxModule,
   ],
   controllers: [AppController],
   providers: [AppService],
