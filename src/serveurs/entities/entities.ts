@@ -1,33 +1,48 @@
 import { ApiProperty } from '@nestjs/swagger';
+import {
+  BaseEntity,
+  Column,
+  CreateDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 
-export class Serveur {
+@Entity({ name: 'serveurs'})
+export class Serveur extends BaseEntity{
   @ApiProperty({
     description: "L'identifiant d'un serveur",
     example: 2,
   })
-    id: number;
+  @PrimaryGeneratedColumn()
+  id: number;
 
   @ApiProperty({
     description: 'Le nom du serveur',
     example: 320,
   })
-    nom: string;
+  @Column()
+  nom: string;
 
   @ApiProperty({
     description: 'la description du serveur',
     example: 2,
   })
-    description: string;
+  @Column({type: 'varchar', length: 255})
+  description: string;
 
   @ApiProperty({
     description: "L'URL de l'image du serveur",
     example:'http:',
   })
-    image_url?: string;
+  @Column({nullable: true})
+  image_url?: string;
 
   @ApiProperty()
-    date_creation: string;
+  @CreateDateColumn()
+  ate_creation: string;
 
   @ApiProperty()
-    date_modification: string;
+  @UpdateDateColumn()
+  date_modification: string;
 }

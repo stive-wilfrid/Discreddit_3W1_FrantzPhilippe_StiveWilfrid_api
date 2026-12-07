@@ -6,6 +6,9 @@ import { ServeursModule } from './serveurs/serveurs.module.js';
 import { CanauxModule } from './canaux/canaux.module.js';
 import {AcceptLanguageResolver, HeaderResolver, I18nModule, QueryResolver} from "nestjs-i18n";
 import path from "node:path";
+import { ConfigModule } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Serveur } from './serveurs/entities/entities.js';
 
 //export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -19,6 +22,7 @@ import path from "node:path";
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'discreddit_3-w1_frantz-philippe_stive-wilfrid_api',
     }),*/
+    ConfigModule.forRoot(),
     ServeursModule,
     CanauxModule,
     I18nModule.forRoot({
@@ -32,6 +36,18 @@ import path from "node:path";
         AcceptLanguageResolver,
         new HeaderResolver(['x-lang']),
       ],
+    }),
+
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: process.env.DATABASE_HOST,
+      port: +process.env.DATABASE_PORT!,
+      username: process.env.DATABASE_USER,
+      password: process.env.DATABASE_PASSWORD,
+      database: process.env.DATABASE_NAME,
+      entities: [Serveur],
+      synchronize: true,
+      logging: true,
     }),
   ],
   controllers: [AppController],

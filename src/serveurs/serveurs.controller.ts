@@ -40,7 +40,7 @@ export class ServeursController {
       type: Serveur
     })
     @Post()
-    creat(@Body() createServeurDto: CreateServeurDto){
+    create(@Body() createServeurDto: CreateServeurDto){
         return this.serveursService.creer(createServeurDto);
     }
     @ApiOkResponse({
