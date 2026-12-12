@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-//import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ServeursModule } from './serveurs/serveurs.module.js';
@@ -9,6 +8,10 @@ import { MessagesModule } from './messages/messages.module.js';
 import path from "node:path";
 import { TypeOrmModule } from '@nestjs/typeorm';
 import {ConfigModule} from "@nestjs/config";
+import {Serveur} from "./serveurs/entities/entities.js";
+import {ServeursService} from "./serveurs/serveurs.service.js";
+import {Message} from "./messages/entities/message.entity.js";
+import {Canal} from "./canaux/entities/canaux.entity.js";
 
 //export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -44,13 +47,14 @@ import {ConfigModule} from "@nestjs/config";
       username: process.env.DATABASE_USER,
       password: process.env.DATABASE_PASSWORD,
       database: process.env.DATABASE_NAME,
-      entities: [],
+      entities: [Serveur, Canal, Message],
       synchronize: true,
       logging: true,
     }),
     MessagesModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService,ServeursService],
+  exports: [ServeursService],
 })
 export class AppModule {}

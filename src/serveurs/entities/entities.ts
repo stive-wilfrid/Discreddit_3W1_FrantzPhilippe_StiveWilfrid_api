@@ -1,33 +1,50 @@
 import { ApiProperty } from '@nestjs/swagger';
+import {
+    BaseEntity,
+    Entity,
+    PrimaryGeneratedColumn,
+    Column,
+    CreateDateColumn,
+    UpdateDateColumn,
+    OneToMany,
+} from 'typeorm';
 
-export class Serveur {
-  @ApiProperty({
-    description: "L'identifiant d'un serveur",
-    example: 2,
-  })
+
+@Entity({ name: 'serveurs' })
+export class Serveur extends BaseEntity {
+
+    @ApiProperty({
+        description: "L'identifiant d'un serveur",
+        example: 1,
+    })
+    @PrimaryGeneratedColumn()
     id: number;
 
-  @ApiProperty({
-    description: 'Le nom du serveur',
-    example: 320,
-  })
+    @ApiProperty({
+        description: 'Le nom du serveur',
+        example: '420 Informatique',
+    })
+    @Column({ type: 'text' })
     nom: string;
 
-  @ApiProperty({
-    description: 'la description du serveur',
-    example: 2,
-  })
-    description: string;
+    @ApiProperty({
+        description: 'La description du serveur'
+    })
+    @Column({ type: 'text' })
+    description: string ;
 
-  @ApiProperty({
-    description: "L'URL de l'image du serveur",
-    example:'http:',
-  })
-    image_url?: string;
+    @ApiProperty({
+        description: "L'URL de l'image du serveur",
+    })
+    @Column({ type: 'text', nullable: true })
+    image_url: string | null;
 
-  @ApiProperty()
-    date_creation: string;
+    @ApiProperty()
+    @CreateDateColumn({ type: 'timestamptz' })
+    created_at: Date;
 
-  @ApiProperty()
-    date_modification: string;
+    @ApiProperty()
+    @UpdateDateColumn({ type: 'timestamptz' })
+    updated_at: Date;
+
 }

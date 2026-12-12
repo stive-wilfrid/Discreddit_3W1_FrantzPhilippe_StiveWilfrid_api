@@ -1,1 +1,49 @@
-export class Message {}
+import { ApiProperty } from '@nestjs/swagger';
+import {
+    BaseEntity,
+    Entity,
+    PrimaryGeneratedColumn,
+    Column,
+    CreateDateColumn,
+    UpdateDateColumn,
+    ManyToOne,
+    JoinColumn,
+} from 'typeorm';
+
+import { Canal } from '../../canaux/entities/canaux.entity.js';
+
+@Entity({ name: 'messages' })
+export class Message extends BaseEntity {
+
+    @ApiProperty({ example: 1 })
+    @PrimaryGeneratedColumn()
+    id: number;
+
+    @ApiProperty({ example: 1 })
+    @Column({ type: 'integer' })
+    canal_id: number;
+
+    @ApiProperty({ example: 'Frantz' })
+    @Column({ type: 'text' })
+    auteur: string;
+
+    @ApiProperty({ example: 'Bonjour tout le monde !' })
+    @Column({ type: 'text' })
+    contenu: string;
+
+    @ApiProperty({ nullable: true })
+    @Column({ type: 'text' , nullable :true })
+    image_url: string | null;
+
+    @ApiProperty()
+    @CreateDateColumn({ type: 'timestamptz' })
+    created_at: Date;
+
+    @ApiProperty()
+    @UpdateDateColumn({ type: 'timestamptz' })
+    updated_at: Date;
+
+    @ManyToOne(() => Canal, {nullable:false})
+    @JoinColumn({ name: 'canal_id' })
+    canal: Canal;
+}

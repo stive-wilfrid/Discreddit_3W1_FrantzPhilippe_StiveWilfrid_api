@@ -1,12 +1,13 @@
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service.js';
+import { ServeursService } from './serveurs/serveurs.service.js';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  constructor(private readonly serveursService: ServeursService) {}
 
   @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  async finfAll(){
+    return this.serveursService.obtenirTous();
   }
+
 }
