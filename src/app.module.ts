@@ -5,7 +5,10 @@ import { AppService } from './app.service.js';
 import { ServeursModule } from './serveurs/serveurs.module.js';
 import { CanauxModule } from './canaux/canaux.module.js';
 import {AcceptLanguageResolver, HeaderResolver, I18nModule, QueryResolver} from "nestjs-i18n";
+import { MessagesModule } from './messages/messages.module.js';
 import path from "node:path";
+import { TypeOrmModule } from '@nestjs/typeorm';
+import {ConfigModule} from "@nestjs/config";
 
 //export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -21,6 +24,7 @@ import path from "node:path";
     }),*/
     ServeursModule,
     CanauxModule,
+    ConfigModule.forRoot(),
     I18nModule.forRoot({
       fallbackLanguage: 'fr',
       loaderOptions: {
@@ -33,6 +37,18 @@ import path from "node:path";
         new HeaderResolver(['x-lang']),
       ],
     }),
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: process.env.DATABASE_HOST,
+      port: +process.env.DATABASE_PORT!,
+      username: process.env.DATABASE_USER,
+      password: process.env.DATABASE_PASSWORD,
+      database: process.env.DATABASE_NAME,
+      entities: [],
+      synchronize: true,
+      logging: true,
+    }),
+    MessagesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
