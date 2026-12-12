@@ -29,6 +29,7 @@ export class ServeursController {
 
       return serveur;
     }
+
    @ApiOkResponse({
        type: [Serveur],
     })
@@ -36,6 +37,7 @@ export class ServeursController {
     finfAll(){
         return this.serveursService.obtenirTous();
     }
+
     @ApiCreatedResponse({
       type: Serveur
     })
@@ -43,6 +45,7 @@ export class ServeursController {
     creat(@Body() createServeurDto: CreateServeurDto){
         return this.serveursService.creer(createServeurDto);
     }
+
     @ApiOkResponse({
       type: Serveur,
     })
@@ -54,6 +57,7 @@ export class ServeursController {
 
         return this.serveursService.modifier(+id, updateServeurDto);
     }
+
    @ApiOkResponse()
     @Delete(':id')
     remove(@Param('id') id: number){
@@ -62,5 +66,6 @@ export class ServeursController {
         if(!serveur) throw new NotFoundException('No such serveur');
 
         return this.serveursService.supprimer(+id);
+
     }
 }
