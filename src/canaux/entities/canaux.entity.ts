@@ -28,7 +28,7 @@ export class Canal extends BaseEntity {
     @Column({ type: 'text' })
     nom: string;
 
-    @ApiProperty({ nullable: true })
+    @ApiProperty()
     @Column({ type: 'text'})
     description: string ;
 
