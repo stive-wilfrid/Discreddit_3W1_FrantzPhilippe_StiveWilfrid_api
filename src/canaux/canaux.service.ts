@@ -1,26 +1,78 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { Canal } from './entities/canaux.entity.js';
+import { Serveur } from '../serveurs/entities/entities.js';
 import { CreateCanauxDto } from './dto/create-canaux.dto.js';
 import { UpdateCanauxDto } from './dto/update-canaux.dto.js';
 
 @Injectable()
 export class CanauxService {
-  create(createCanauxDto: CreateCanauxDto) {
-    return 'This action adds a new canaux';
+
+  async obtenirTous(): Promise<Canal[]> {
+    return await Canal.find();
   }
 
-  findAll() {
-    return `This action returns all canaux`;
+  async obtenir(id: number): Promise<Canal> {
+    const canal = await Canal.findOneBy({ id });
+
+    if (!canal) {
+      throw new NotFoundException(`Canal ${id} not found`);
+    }
+
+    return canal;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} canaux`;
+  async obtenirParServeur(serveurId: number): Promise<Canal[]> {
+    return await Canal.findBy({
+      serveur_id: serveurId
+    });
   }
 
-  update(id: number, updateCanauxDto: UpdateCanauxDto) {
-    return `This action updates a #${id} canaux`;
+  async creer(createCanauxDto: CreateCanauxDto): Promise<Canal> {
+
+    const serveur = await Serveur.findOneBy({
+      id: createCanauxDto.serveur_id
+    });
+
+    if (!serveur) {
+      throw new NotFoundException(
+          `Serveur ${createCanauxDto.serveur_id} not found`
+      );
+    }
+
+    const canal = Canal.create();
+
+    canal.serveur_id = createCanauxDto.serveur_id;
+    canal.nom = createCanauxDto.nom;
+    canal.description = createCanauxDto.description;
+    canal.est_actif = createCanauxDto.est_actif ?? true;
+    canal.image_url = createCanauxDto.image_url ?? null;
+
+    return await canal.save();
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} canaux`;
+  async modifier(
+      id: number,
+      updateCanauxDto: UpdateCanauxDto
+  ): Promise<Canal> {
+
+    const canal = await this.obtenir(id);
+
+    canal.nom = updateCanauxDto.nom ?? canal.nom;
+    canal.description =
+        updateCanauxDto.description ?? canal.description;
+    canal.est_actif =
+        updateCanauxDto.est_actif ?? canal.est_actif;
+
+    if (updateCanauxDto.image_url !== undefined) {
+      canal.image_url = updateCanauxDto.image_url;
+    }
+
+    return await canal.save();
+  }
+
+  async supprimer(id: number): Promise<void> {
+    const canal = await this.obtenir(id);
+
+    await canal.remove();
   }
 }
