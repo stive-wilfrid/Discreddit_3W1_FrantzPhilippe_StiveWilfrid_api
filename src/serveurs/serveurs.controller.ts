@@ -22,7 +22,7 @@ export class ServeursController {
       description: "Le serveur demandé n'existe pas",
     })
     @Get(':id')
-    findOne(@Param('id') id: string) {
+    async findOne(@Param('id') id: string) {
       const serveur= this.serveursService.obtenir(+id);
 
       if(!serveur) throw new NotFoundException();
@@ -33,7 +33,7 @@ export class ServeursController {
        type: [Serveur],
     })
     @Get()
-    finfAll(){
+    async findfAll(){
         return this.serveursService.obtenirTous();
     }
     @ApiCreatedResponse({

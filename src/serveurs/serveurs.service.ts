@@ -5,15 +5,19 @@ import {UpdateServeurDto} from "./dto/update-serveur.dto.js";
 
 @Injectable()
 export class ServeursService {
-
-    obtenirTous(){
-        return 'Cette action retourne tous les serveurs '
+    async obtenirTous(){
+        return Serveur.find()
     }
     obtenir(id: number) {
         return `Cette action retourne un serveur avec id #${id}`;
     }
-    creer(createServeurDto: CreateServeurDto) {
-       return 'Cette action crée un nouveau serveur';
+    async creer(createServeurDto: CreateServeurDto) {
+        const serveur = Serveur.create({
+            nom: createServeurDTO.nom,
+            description: createServeurDto.description,
+            image_url: createServeurDto.image_url,
+        })
+       return serveur.save();
     }
     modifier(id: number, updateServeurDto: UpdateServeurDto) {
         return `Cette action modifie le serveur avec id #${id}`;
