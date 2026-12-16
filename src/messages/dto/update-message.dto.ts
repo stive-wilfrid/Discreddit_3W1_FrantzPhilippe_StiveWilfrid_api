@@ -1,4 +1,6 @@
-import { PartialType } from '@nestjs/swagger';
+import { PartialType, OmitType } from '@nestjs/swagger';
 import { CreateMessageDto } from './create-message.dto.js';
 
-export class UpdateMessageDto extends PartialType(CreateMessageDto) {}
+export class UpdateMessageDto extends PartialType(
+    OmitType(CreateMessageDto, ['canal_id'] as const)
+) {}

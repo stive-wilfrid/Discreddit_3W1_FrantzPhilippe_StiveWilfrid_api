@@ -11,6 +11,7 @@ import {
 } from 'typeorm';
 
 import { Canal } from '../../canaux/entities/canaux.entity.js';
+import {Utilisateur} from "../../utilisateurs/entities/utilisateur.entity.js";
 
 @Entity({ name: 'messages' })
 export class Message extends BaseEntity {
@@ -46,4 +47,12 @@ export class Message extends BaseEntity {
     @ManyToOne(() => Canal, {nullable:false})
     @JoinColumn({ name: 'canal_id' })
     canal: Canal;
+
+    @ApiProperty({ example: 1, nullable: true })
+    @Column({ type: 'integer', nullable: true })
+    auteur_id: number | null;
+
+    @ManyToOne(() => Utilisateur, { nullable: true })
+    @JoinColumn({ name: 'auteur_id' })
+    utilisateur: Utilisateur | null;
 }
