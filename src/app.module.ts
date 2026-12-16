@@ -12,6 +12,8 @@ import {Serveur} from "./serveurs/entities/entities.js";
 import {ServeursService} from "./serveurs/serveurs.service.js";
 import {Message} from "./messages/entities/message.entity.js";
 import {Canal} from "./canaux/entities/canaux.entity.js";
+import { UtilisateursModule } from './utilisateurs/utilisateurs.module.js';
+import { Utilisateur } from './utilisateurs/entities/utilisateur.entity.js';
 
 //export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -47,11 +49,12 @@ import {Canal} from "./canaux/entities/canaux.entity.js";
       username: process.env.DATABASE_USER,
       password: process.env.DATABASE_PASSWORD,
       database: process.env.DATABASE_NAME,
-      entities: [Serveur, Canal, Message],
+      entities: [Serveur, Canal, Message, Utilisateur],
       synchronize: true,
       logging: true,
     }),
     MessagesModule,
+    UtilisateursModule,
   ],
   controllers: [AppController],
   providers: [AppService,ServeursService],
