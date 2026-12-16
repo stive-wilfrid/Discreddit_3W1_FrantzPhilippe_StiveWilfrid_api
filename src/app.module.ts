@@ -14,6 +14,7 @@ import {Message} from "./messages/entities/message.entity.js";
 import {Canal} from "./canaux/entities/canaux.entity.js";
 import { UtilisateursModule } from './utilisateurs/utilisateurs.module.js';
 import { Utilisateur } from './utilisateurs/entities/utilisateur.entity.js';
+import { AuthModule } from './auth/auth.module.js';
 
 //export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -55,6 +56,7 @@ import { Utilisateur } from './utilisateurs/entities/utilisateur.entity.js';
     }),
     MessagesModule,
     UtilisateursModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService,ServeursService],
