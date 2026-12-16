@@ -5,6 +5,7 @@ import {
     PrimaryGeneratedColumn,
     Column
 } from 'typeorm';
+import {Role} from "./role.enum.js";
 
 @Entity({ name: 'utilisateurs' })
 export class Utilisateur extends BaseEntity {
@@ -20,7 +21,11 @@ export class Utilisateur extends BaseEntity {
     @Column({ type: 'text', select: false })
     mot_de_passe: string;
 
-    @ApiProperty()
-    @Column({ type: 'boolean', default: false })
-    est_admin: boolean;
+    @ApiProperty({ enum: Role })
+    @Column({
+        type: 'enum',
+        enum: Role,
+        default: Role.Utilisateur,
+    })
+    role: Role;
 }

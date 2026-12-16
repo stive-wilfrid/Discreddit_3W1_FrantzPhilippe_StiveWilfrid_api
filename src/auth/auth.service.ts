@@ -44,7 +44,7 @@ export class AuthService {
         const access_token = this.jwtService.sign({
             sub: utilisateur.id,
             pseudo: utilisateur.pseudo,
-            est_admin: utilisateur.est_admin
+            role: utilisateur.role,
         });
 
         return { access_token };
