@@ -9,6 +9,7 @@ import * as bcrypt from 'bcrypt';
 
 import { Utilisateur } from './entities/utilisateur.entity.js';
 import { CreateUtilisateurDto } from './dto/create-utilisateur.dto.js';
+import {Role} from "./entities/role.enum.js";
 
 @Injectable()
 export class UtilisateursService {
@@ -44,7 +45,7 @@ export class UtilisateursService {
             10
         );
 
-        utilisateur.est_admin = false;
+        utilisateur.role = Role.Utilisateur;
 
         try {
             await utilisateur.save();
@@ -61,7 +62,7 @@ export class UtilisateursService {
         const access_token = this.jwtService.sign({
             sub: utilisateur.id,
             pseudo: utilisateur.pseudo,
-            est_admin: utilisateur.est_admin
+            role: utilisateur.role,
         });
 
         return { access_token };
