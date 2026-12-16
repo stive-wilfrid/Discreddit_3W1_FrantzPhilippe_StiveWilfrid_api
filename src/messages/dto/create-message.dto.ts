@@ -21,16 +21,6 @@ export class CreateMessageDto {
     canal_id: number;
 
     @ApiProperty({
-        description: "L'auteur du message",
-        example: 'Frantz'
-    })
-    @IsString()
-    @IsNotEmpty({
-        message: i18nValidationMessage('validation.NOT_EMPTY')
-    })
-    auteur: string;
-
-    @ApiProperty({
         description: 'Le contenu du message',
         example: 'Bonjour tout le monde !'
     })

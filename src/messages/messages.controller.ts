@@ -23,6 +23,10 @@ import { Message } from './entities/message.entity.js';
 import { UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import { Req } from '@nestjs/common';
+import type { Request } from 'express';
+
+import { Utilisateur } from '../utilisateurs/entities/utilisateur.entity.js';
 
 @ApiTags('messages')
 @ApiBearerAuth()
@@ -68,8 +72,16 @@ export class MessagesController {
     description: "Le canal demandé n'existe pas"
   })
   @Post()
-  create(@Body() createMessageDto: CreateMessageDto) {
-    return this.messagesService.creer(createMessageDto);
+  create(
+      @Body() createMessageDto: CreateMessageDto,
+      @Req() request: Request
+  ) {
+    const user = request.user as Utilisateur;
+
+    return this.messagesService.creer(
+        createMessageDto,
+        user
+    );
   }
 
   @ApiOkResponse({
@@ -81,9 +93,16 @@ export class MessagesController {
   @Patch(':id')
   update(
       @Param('id', ParseIntPipe) id: number,
-      @Body() updateMessageDto: UpdateMessageDto
+      @Body() updateMessageDto: UpdateMessageDto,
+      @Req() request: Request
   ) {
-    return this.messagesService.modifier(id, updateMessageDto);
+    const user = request.user as Utilisateur;
+
+    return this.messagesService.modifier(
+        id,
+        updateMessageDto,
+        user
+    );
   }
 
   @ApiOkResponse()
@@ -91,7 +110,12 @@ export class MessagesController {
     description: "Le message demandé n'existe pas"
   })
   @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
-    return this.messagesService.supprimer(id);
+  remove(
+      @Param('id', ParseIntPipe) id: number,
+      @Req() request: Request
+  ) {
+    const user = request.user as Utilisateur;
+
+    return this.messagesService.supprimer(id, user);
   }
 }
