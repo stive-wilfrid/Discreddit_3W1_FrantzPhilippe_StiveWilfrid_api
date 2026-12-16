@@ -1,4 +1,3 @@
-
 import {
   Body,
   Controller,
@@ -21,9 +20,14 @@ import { MessagesService } from './messages.service.js';
 import { CreateMessageDto } from './dto/create-message.dto.js';
 import { UpdateMessageDto } from './dto/update-message.dto.js';
 import { Message } from './entities/message.entity.js';
+import { UseGuards } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @ApiTags('messages')
+@ApiBearerAuth()
 @Controller('messages')
+@UseGuards(AuthGuard('jwt'))
 export class MessagesController {
 
   constructor(private messagesService: MessagesService) {}

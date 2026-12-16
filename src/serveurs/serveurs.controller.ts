@@ -3,13 +3,19 @@ import {ServeursService} from "./serveurs.service.js";
 import {CreateServeurDto} from "./dto/create-serveurs.dto.js";
 import {UpdateServeurDto} from "./dto/update-serveur.dto.js";
 import {
-  ApiCreatedResponse,
-  ApiNotFoundResponse,
-  ApiOkResponse,
+    ApiCreatedResponse,
+    ApiNotFoundResponse,
+    ApiOkResponse, ApiTags,
 } from '@nestjs/swagger';
 import { Serveur } from './entities/entities.js';
+import { UseGuards } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiTags('serveurs')
+@ApiBearerAuth()
 @Controller('serveurs')
+@UseGuards(AuthGuard('jwt'))
 export class ServeursController {
 
     constructor(private serveursService: ServeursService) {

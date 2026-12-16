@@ -20,9 +20,14 @@ import { CanauxService } from './canaux.service.js';
 import { CreateCanauxDto } from './dto/create-canaux.dto.js';
 import { UpdateCanauxDto } from './dto/update-canaux.dto.js';
 import { Canal } from './entities/canaux.entity.js';
+import { UseGuards } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @ApiTags('canaux')
+@ApiBearerAuth()
 @Controller('canaux')
+@UseGuards(AuthGuard('jwt'))
 export class CanauxController {
 
   constructor(private canauxService: CanauxService) {}
